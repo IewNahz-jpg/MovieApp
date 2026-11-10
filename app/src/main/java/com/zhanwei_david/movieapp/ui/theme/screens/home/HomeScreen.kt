@@ -1,0 +1,75 @@
+
+package com.zhanwei_david.movieapp.ui.theme.screens.home
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
+import coil3.compose.AsyncImage
+import com.zhanwei_david.movieapp.R
+import com.zhanwei_david.movieapp.ui.theme.Movie
+import com.zhanwei_david.movieapp.ui.theme.movies
+import com.zhanwei_david.movieapp.ui.theme.MovieAppTheme
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HomeScreen() {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(text = "Movies App")
+                }
+            )
+        }
+    ) { innerPadding ->
+
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            items(movies) { movie ->
+                MovieItem(movie)
+            }
+        }
+    }
+}
+
+@Composable
+fun MovieItem(movie: Movie) {
+    Column {
+        AsyncImage(
+            model = movie.poster,
+            contentDescription = movie.title,
+            placeholder = painterResource(R.drawable.ic_launcher_foreground),
+            modifier = Modifier.fillMaxWidth(),
+            contentScale = ContentScale.Crop
+        )
+
+        Text(
+            text = movie.title,
+            style = MaterialTheme.typography.bodyMedium
+        )
+    }
+}
+
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun HomeScreenPreview() {
+    MovieAppTheme {
+        HomeScreen()
+    }
+}
