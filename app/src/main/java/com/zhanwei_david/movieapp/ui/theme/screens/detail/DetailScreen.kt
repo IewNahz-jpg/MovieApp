@@ -21,9 +21,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.zhanwei_david.movieapp.R
-import com.zhanwei_david.movieapp.ui.theme.Movie
+import com.zhanwei_david.movieapp.data.Movie
 import com.zhanwei_david.movieapp.ui.theme.MovieAppTheme
-import com.zhanwei_david.movieapp.ui.theme.movies
+import com.zhanwei_david.movieapp.data.movies
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
