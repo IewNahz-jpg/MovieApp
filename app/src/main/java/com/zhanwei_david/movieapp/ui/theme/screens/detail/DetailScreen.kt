@@ -1,4 +1,4 @@
-package com.zhanwei_david.movieapp.ui.theme.screens.home
+package com.zhanwei_david.movieapp.ui.theme.screens.detail
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -22,9 +21,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.zhanwei_david.movieapp.R
-import com.zhanwei_david.movieapp.ui.theme.Movie
+import com.zhanwei_david.movieapp.data.Movie
 import com.zhanwei_david.movieapp.ui.theme.MovieAppTheme
-import com.zhanwei_david.movieapp.ui.theme.movies
+import com.zhanwei_david.movieapp.data.movies
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -1,4 +1,4 @@
-package com.zhanwei_david.movieapp.ui.theme
+package com.zhanwei_david.movieapp.data
 data class Movie(
     val id: Int,
     val title: String,
