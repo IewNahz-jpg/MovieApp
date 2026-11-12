@@ -1,2 +1,22 @@
 /build
 AGENTS.md
+# Archivos generados por Gradle y compilación
+.gradle/
+build/
+/build/
+app/build/
+
+# Configuración local del entorno (rutas del SDK de cada ordenador)
+local.properties
+
+# Archivos específicos del IDE (Android Studio / IntelliJ)
+.idea/
+*.iml
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
