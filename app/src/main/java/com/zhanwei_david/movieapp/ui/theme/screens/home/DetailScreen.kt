@@ -1,0 +1,88 @@
+package com.zhanwei_david.movieapp.ui.theme.screens.home
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import com.zhanwei_david.movieapp.R
+import com.zhanwei_david.movieapp.ui.theme.Movie
+import com.zhanwei_david.movieapp.ui.theme.MovieAppTheme
+import com.zhanwei_david.movieapp.ui.theme.movies
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DetailScreen(
+    movie: Movie,
+    onBack: () -> Unit
+) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(text = movie.title)
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Text(
+                            text = "←",
+                            style = MaterialTheme.typography.headlineSmall
+                        )
+                    }
+                }
+            )
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
+        ) {
+            // 1. Banner con movie.poster
+            AsyncImage(
+                model = movie.poster,
+                contentDescription = movie.title,
+                placeholder = painterResource(R.drawable.ic_launcher_foreground),
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(16f / 9f) // Proporción panorámica como en el dibujo
+            )
+
+            // 2. Descripción de la película
+            Text(
+                text = movie.description, // Asegúrate de que tu clase Movie tenga esta propiedad
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.padding(16.dp)
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun DetailScreenPreview() {
+    MovieAppTheme {
+        DetailScreen(
+            movie = movies.first(),
+            onBack = {}
+        )
+    }
+}
