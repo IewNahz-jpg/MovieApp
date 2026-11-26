@@ -11,6 +11,7 @@ local.properties
 
 # Archivos específicos del IDE (Android Studio / IntelliJ)
 .idea/
+.idea/workspace.xml
 *.iml
 .navigation/
 captures/

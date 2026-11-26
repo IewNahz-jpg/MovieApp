@@ -10,6 +10,7 @@ internal class MoviesRepository(
     suspend fun fetchPopularMovies(): List<Movie> {
         if (apiKey.isBlank()) throw MissingApiKeyException()
         // Las pantallas usan una URL completa. TMDB solo devuelve la ruta del póster.
+        // el profe seoara Movie en un private fun MovieDTO.toDomainMovie
         return api.popularMovies(apiKey).results.map { movie ->
             Movie(
                 id = movie.id,
