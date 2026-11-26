@@ -21,7 +21,7 @@ internal class MoviesRepository(
                 title = movie.title,
                 poster = movie.posterPath?.let {
                     "https://image.tmdb.org/t/p/w500$it"
-                } ?: "",
+                },
                 description = movie.overview.orEmpty()
             )
         }
