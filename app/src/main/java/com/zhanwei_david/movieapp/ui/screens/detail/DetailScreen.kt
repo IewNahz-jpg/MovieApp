@@ -1,4 +1,4 @@
-package com.zhanwei_david.movieapp.ui.theme.screens.detail
+package com.zhanwei_david.movieapp.ui.screens.detail
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -21,9 +21,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.zhanwei_david.movieapp.R
-import com.zhanwei_david.movieapp.data.Movie
+import com.zhanwei_david.movieapp.data.model.Movie
 import com.zhanwei_david.movieapp.ui.theme.MovieAppTheme
-import com.zhanwei_david.movieapp.data.movies
+import com.zhanwei_david.movieapp.ui.preview.movies
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,7 +75,10 @@ fun DetailScreen(
     }
 }
 
-@Preview(showBackground = true, showSystemUi = true)
+@Preview(
+    showBackground = true,
+    showSystemUi = true
+)
 @Composable
 fun DetailScreenPreview() {
     MovieAppTheme {

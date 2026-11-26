@@ -1,10 +1,6 @@
-package com.zhanwei_david.movieapp.data
-data class Movie(
-    val id: Int,
-    val title: String,
-    val poster: String?,
-    val description: String
-)
+package com.zhanwei_david.movieapp.ui.preview
+
+import com.zhanwei_david.movieapp.data.model.Movie
 
 // Datos de muestra para las vistas previas de Android Studio.
 val movies = (1..20).map { i ->
