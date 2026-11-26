@@ -1,5 +1,8 @@
 <resources>
     <string name="app_name">MovieApp</string>
+    <string name="category_movies">Películas</string>
+    <string name="category_series">Series</string>
+    <string name="series_empty">No hay series disponibles.</string>
     <string name="movies_missing_key">Falta la clave de TMDB. Configura TMBD_API_KEY en local.properties y vuelve a compilar la app.</string>
     <string name="movies_auth_error">TMDB ha rechazado la credencial. Revisa la clave configurada.</string>
     <string name="movies_server_error">TMDB no ha podido completar la petición. Inténtalo de nuevo más tarde.</string>

@@ -1,6 +1,5 @@
 package com.zhanwei_david.movieapp.data.remote
 
-import com.zhanwei_david.movieapp.data.remote.PopularMoviesResponse
 import retrofit2.http.GET
 import retrofit2.http.Query
 
@@ -11,6 +10,12 @@ internal interface TmdbApi {
         @Query("api_key") apiKey: String,
         @Query("language") language: String = "es-ES"
     ): PopularMoviesResponse
+
+    @GET("discover/tv")
+    suspend fun tvList(
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String = "es-ES"
+    ): TvListResponse
 }
 
 /*
