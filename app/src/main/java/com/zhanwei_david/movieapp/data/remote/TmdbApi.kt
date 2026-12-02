@@ -20,6 +20,14 @@ internal interface TmdbApi {
 
 /*
 //Algo de clase para meter a la URL al final
+// para no hardcodear queries del url
 @GET("/popular/{username}")
-fun getUser(@Path("username") username: String?)
+fun getUser(
+@Path("username") username: String?
+)
 */
+
+/*
+
+@Body user: user
+ */

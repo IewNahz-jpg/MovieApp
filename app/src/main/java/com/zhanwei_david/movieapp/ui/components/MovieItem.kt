@@ -1,5 +1,6 @@
 package com.zhanwei_david.movieapp.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,9 +20,11 @@ import com.zhanwei_david.movieapp.R
 import com.zhanwei_david.movieapp.data.model.Movie
 
 @Composable
-fun MovieItem(movie: Movie) {
+fun MovieItem(movie: Movie, onClick: (Movie) -> Unit) {
     Column(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick ={ onClick(movie) })
     ) {
         Card(
             modifier = Modifier

@@ -19,5 +19,6 @@ internal object RetrofitClient {
             )
             .build()
             .create(TmdbApi::class.java)
+
     }
 }
