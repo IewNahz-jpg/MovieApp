@@ -1,5 +1,6 @@
 package com.zhanwei_david.movieapp.data.remote
 
+import com.zhanwei_david.movieapp.BuildConfig
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -11,8 +12,11 @@ internal object RetrofitClient {
     // Retrofit comparte este cliente para enviar la cabecera de Android en cada petición.
     private val okHttpClient = OkHttpClient.Builder()
         .addInterceptor { chain ->
-            val request = chain.request().newBuilder()
-                .header("OS", "Android")
+            val request = chain
+                .request()
+                .newBuilder()
+                .addHeader("OS", "Android")
+                .addHeader("Version", BuildConfig.VERSION_CODE.toString())
                 .build()
             chain.proceed(request)
         }
