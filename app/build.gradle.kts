@@ -68,4 +68,5 @@ dependencies {
     implementation(libs.retrofit2)
     implementation(libs.retrofit.kotlinx.serialization)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.androidx.material.icons.core)
 }
