@@ -13,5 +13,5 @@ internal data class TmdbDetail(
 
     val overview: String? = null,
     val budget: Long,
-    val OgLanguage: String
+    val ogLanguage: String
 )

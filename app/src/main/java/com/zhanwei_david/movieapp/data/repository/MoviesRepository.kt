@@ -1,13 +1,14 @@
 package com.zhanwei_david.movieapp.data.repository
 
 import com.zhanwei_david.movieapp.BuildConfig
+import com.zhanwei_david.movieapp.data.model.Detail
 import com.zhanwei_david.movieapp.data.model.Movie
 import com.zhanwei_david.movieapp.data.remote.RetrofitClient
 import com.zhanwei_david.movieapp.data.remote.TmdbApi
 
 internal class MoviesRepository(
     private val api: TmdbApi = RetrofitClient.create(),
-    private val apiKey: String = BuildConfig.TMBD_API_KEY
+    private val apiKey: String = BuildConfig.TMBD_API_KEY,
 ) {
 
     suspend fun fetchPopularMovies(): List<Movie> {
@@ -26,6 +27,29 @@ internal class MoviesRepository(
             )
         }
     }
+
+    suspend fun fetchMovieDetail(movieId: Int): Detail {
+        if (apiKey.isBlank()) throw MissingApiKeyException()
+
+        val detail = api.MovieDetail(
+            movieId = movieId,
+            apiKey = apiKey
+        )
+
+        return Detail(
+            id = detail.id,
+            name = detail.name,
+            backdrop = detail.backDropPath?.let {
+                "https://image.tmdb.org/t/p/w780$it"
+            },
+            description = detail.overview.orEmpty(),
+            budget = detail.budget,
+            stars = 0.00,
+            OgLanguage = detail.ogLanguage,
+            favorite = false
+        )
+        }
+
 }
 
 internal class MissingApiKeyException : IllegalStateException()

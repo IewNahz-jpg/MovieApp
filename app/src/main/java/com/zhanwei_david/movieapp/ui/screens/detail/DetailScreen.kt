@@ -29,18 +29,20 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Icon
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.zhanwei_david.movieapp.data.model.Detail
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailScreen(
-    movie: Movie,
-    onBack: () -> Unit
+    detail: Detail,
+    onBack: () -> Unit,
+    onFav: () -> Unit
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(text = movie.title)
+                    Text(text = detail.name)
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
@@ -53,7 +55,7 @@ fun DetailScreen(
                 actions = {
                     IconButton(onClick = onFav) {
                         Icon(
-                            ImageVector.Default.FavoriteBorder,
+                            Icons.Default.FavoriteBorder,
                             contentDescription = "Favorite")
                     }
                 }
@@ -68,8 +70,8 @@ fun DetailScreen(
         ) {
             // 1. Banner con movie.poster
             AsyncImage(
-                model = movie.poster,
-                contentDescription = movie.title,
+                model = detail.backdrop,
+                contentDescription = detail.name,
                 placeholder = painterResource(R.drawable.ic_launcher_foreground),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
@@ -79,7 +81,7 @@ fun DetailScreen(
 
             // 2. Descripción de la película
             Text(
-                text = movie.description, // Asegúrate de que tu clase Movie tenga esta propiedad
+                text = detail.description, // Asegúrate de que tu clase Movie tenga esta propiedad
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.padding(16.dp)
             )
@@ -95,8 +97,18 @@ fun DetailScreen(
 fun DetailScreenPreview() {
     MovieAppTheme {
         DetailScreen(
-            movie = movies.first(),
-            onBack = {}
+            detail = Detail(
+                id = TODO(),
+                name = TODO(),
+                backdrop = TODO(),
+                description = TODO(),
+                budget = TODO(),
+                stars = TODO(),
+                OgLanguage = TODO(),
+                favorite = TODO()
+            ),
+            onBack = {},
+            onFav = {}
         )
     }
 }
