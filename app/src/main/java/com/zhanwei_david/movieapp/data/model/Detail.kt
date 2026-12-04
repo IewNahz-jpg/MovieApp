@@ -6,7 +6,7 @@ data class Detail(
     val backdrop: String?,
     val description: String,
     val budget: Long,
-    var stars: Double,
-    val OgLanguage: String,
-    var favorite: Boolean
+    val stars: Double,
+    val originalLanguage: String,
+    val favorite: Boolean
 )

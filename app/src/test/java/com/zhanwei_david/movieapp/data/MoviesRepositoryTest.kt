@@ -1,6 +1,7 @@
 package com.zhanwei_david.movieapp.data
 
 import com.sun.net.httpserver.HttpServer
+import com.zhanwei_david.movieapp.data.model.Detail
 import com.zhanwei_david.movieapp.data.model.Movie
 import com.zhanwei_david.movieapp.data.model.Serie
 import com.zhanwei_david.movieapp.data.remote.RetrofitClient
@@ -66,6 +67,23 @@ class MoviesRepositoryTest {
         )
         val request = requests.remove()
         assertEquals("/3/movie/popular", request.path)
+        assertEquals(setOf("api_key=test-key", "language=es-ES"), request.query.split("&").toSet())
+    }
+
+    @Test
+    fun detailRequestsSelectedMovieAndReadsTmdbFields() = runBlocking {
+        // El servidor registra la URL completa para detectar si se pierde la versión de la API.
+        respondWith(200, """
+            {"id":42,"title":"Solaris","overview":"Un viaje","backdrop_path":"/space.jpg",
+             "budget":1000000,"original_language":"ru","vote_average":7.8}
+        """.trimIndent())
+
+        assertEquals(
+            Detail(42, "Solaris", "https://image.tmdb.org/t/p/w780/space.jpg", "Un viaje", 1000000L, 7.8, "ru", false),
+            repository.fetchMovieDetail(42)
+        )
+        val request = requests.remove()
+        assertEquals("/3/movie/42", request.path)
         assertEquals(setOf("api_key=test-key", "language=es-ES"), request.query.split("&").toSet())
     }
 

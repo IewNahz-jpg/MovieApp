@@ -6,12 +6,13 @@ import kotlinx.serialization.Serializable
 @Serializable
 internal data class TmdbDetail(
     val id: Int,
-    val name: String,
+    val title: String,
 
     @SerialName("backdrop_path")
-    val backDropPath: String? = null,
+    val backdropPath: String? = null,
 
     val overview: String? = null,
     val budget: Long,
-    val ogLanguage: String
+    @SerialName("vote_average") val voteAverage: Double,
+    @SerialName("original_language") val originalLanguage: String
 )

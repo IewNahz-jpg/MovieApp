@@ -18,11 +18,12 @@ internal interface TmdbApi {
         @Query("language") language: String = "es-ES"
     ): TvListResponse
 
-    @GET("/movie/{movie_id}")
-    suspend fun MovieDetail(
+    // La ruta relativa conserva el prefijo /3/ de la URL base.
+    @GET("movie/{movie_id}")
+    suspend fun movieDetail(
+        @Path("movie_id") movieId: Int,
         @Query("api_key") apiKey: String,
-        @Query("language") language: String = "es-ES",
-        @Path("movie_id") movieId: Int
+        @Query("language") language: String = "es-ES"
     ): TmdbDetail
 
 }

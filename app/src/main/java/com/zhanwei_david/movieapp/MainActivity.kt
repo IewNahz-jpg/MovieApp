@@ -2,7 +2,6 @@ package com.zhanwei_david.movieapp
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -31,7 +30,7 @@ class MainActivity : ComponentActivity() {
 
     private fun navigationToDetailScreen(movie: Movie) {
         val intent = Intent(this, DetailActivity::class.java)
-        intent.putExtra("movie_id",movie.id)
+        intent.putExtra(DetailActivity.EXTRA_MOVIE_ID, movie.id)
         startActivity(intent)
 
     }

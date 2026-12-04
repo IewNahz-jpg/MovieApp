@@ -31,25 +31,24 @@ internal class MoviesRepository(
     suspend fun fetchMovieDetail(movieId: Int): Detail {
         if (apiKey.isBlank()) throw MissingApiKeyException()
 
-        val detail = api.MovieDetail(
+        val detail = api.movieDetail(
             movieId = movieId,
             apiKey = apiKey
         )
 
         return Detail(
             id = detail.id,
-            name = detail.name,
-            backdrop = detail.backDropPath?.let {
+            name = detail.title,
+            backdrop = detail.backdropPath?.let {
                 "https://image.tmdb.org/t/p/w780$it"
             },
             description = detail.overview.orEmpty(),
             budget = detail.budget,
-            stars = 0.00,
-            OgLanguage = detail.ogLanguage,
+            stars = detail.voteAverage,
+            originalLanguage = detail.originalLanguage,
             favorite = false
         )
-        }
-
+    }
 }
 
 internal class MissingApiKeyException : IllegalStateException()
