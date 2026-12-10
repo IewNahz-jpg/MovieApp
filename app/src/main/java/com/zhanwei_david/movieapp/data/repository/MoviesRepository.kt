@@ -7,16 +7,16 @@ import com.zhanwei_david.movieapp.data.remote.RetrofitClient
 import com.zhanwei_david.movieapp.data.remote.TmdbApi
 
 internal class MoviesRepository(
-    private val api: TmdbApi = RetrofitClient.create(),
-    private val apiKey: String = BuildConfig.TMBD_API_KEY,
+    private val api: TmdbApi = RetrofitClient.service,
+
 ) {
 
     suspend fun fetchPopularMovies(): List<Movie> {
-        if (apiKey.isBlank()) throw MissingApiKeyException()
+
 
         // Las pantallas usan una URL completa.
         // TMDB solo devuelve la ruta del póster.
-        return api.popularMovies(apiKey).results.map { movie ->
+        return api.popularMovies().results.map { movie ->
             Movie(
                 id = movie.id,
                 title = movie.title,
@@ -29,11 +29,10 @@ internal class MoviesRepository(
     }
 
     suspend fun fetchMovieDetail(movieId: Int): Detail {
-        if (apiKey.isBlank()) throw MissingApiKeyException()
+
 
         val detail = api.movieDetail(
-            movieId = movieId,
-            apiKey = apiKey
+            movieId = movieId
         )
 
         return Detail(

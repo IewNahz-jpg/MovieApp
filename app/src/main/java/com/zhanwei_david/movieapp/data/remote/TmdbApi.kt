@@ -8,13 +8,13 @@ internal interface TmdbApi {
 
     @GET("movie/popular")
     suspend fun popularMovies(
-        @Query("api_key") apiKey: String,
+
         @Query("language") language: String = "es-ES"
     ): PopularMoviesResponse
 
     @GET("discover/tv")
     suspend fun tvList(
-        @Query("api_key") apiKey: String,
+
         @Query("language") language: String = "es-ES"
     ): TvListResponse
 
@@ -22,7 +22,7 @@ internal interface TmdbApi {
     @GET("movie/{movie_id}")
     suspend fun movieDetail(
         @Path("movie_id") movieId: Int,
-        @Query("api_key") apiKey: String,
+
         @Query("language") language: String = "es-ES"
     ): TmdbDetail
 
