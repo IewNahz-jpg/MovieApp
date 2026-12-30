@@ -29,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.zhanwei_david.movieapp.R
+import com.zhanwei_david.movieapp.data.model.Movie
 import com.zhanwei_david.movieapp.ui.components.MovieItem
 import com.zhanwei_david.movieapp.ui.components.SerieItem
 import com.zhanwei_david.movieapp.ui.preview.movies
@@ -36,12 +37,16 @@ import com.zhanwei_david.movieapp.data.model.Serie
 import com.zhanwei_david.movieapp.ui.theme.MovieAppTheme
 
 @Composable
-fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
+fun HomeScreen(
+    viewModel: HomeViewModel = viewModel(),
+    onMovieClick: (Movie) -> Unit
+) {
     HomeContent(
         state = viewModel.state,
         selectedCategory = viewModel.selectedCategory,
         onCategorySelected = viewModel::selectCategory,
-        onRetry = viewModel::retry
+        onRetry = viewModel::retry,
+        onMovieClick = onMovieClick
     )
 }
 
@@ -52,7 +57,8 @@ internal fun HomeContent(
     state: UiState,
     selectedCategory: HomeCategory,
     onCategorySelected: (HomeCategory) -> Unit,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
+    onMovieClick: (Movie) -> Unit
 ) {
     Scaffold(
         topBar = {
@@ -118,7 +124,12 @@ internal fun HomeContent(
                     modifier = Modifier.fillMaxSize()
                 ) {
                     when (selectedCategory) {
-                        HomeCategory.Movies -> items(state.movies, key = { it.id }) { MovieItem(it) }
+                        HomeCategory.Movies -> items(state.movies, key = { it.id }) { movie ->
+                            MovieItem(
+                                movie = movie,
+                                onClick = onMovieClick
+                            )
+                        }
                         HomeCategory.Series -> items(state.series, key = { it.id }) { SerieItem(it) }
                     }
                 }
@@ -139,10 +150,16 @@ fun HomeScreenPreview() {
     var category by remember { mutableStateOf(HomeCategory.Movies) }
     MovieAppTheme {
         HomeContent(
-            state = UiState(movies = movies, series = listOf(Serie(1, "Serie de ejemplo", null, ""))),
+            state = UiState(
+                movies = movies,
+                series = listOf(
+                    Serie(1, "Serie de ejemplo", null, "")
+                )
+            ),
             selectedCategory = category,
             onCategorySelected = { category = it },
-            onRetry = {}
+            onRetry = {},
+            onMovieClick = {}
         )
     }
 }

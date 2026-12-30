@@ -10,4 +10,8 @@
     <string name="movies_response_error">No se ha podido leer la respuesta de TMDB.</string>
     <string name="movies_empty">No hay películas populares disponibles.</string>
     <string name="retry">Reintentar</string>
+    <string name="movie_detail">Ficha de la película</string>
+    <string name="back">Volver</string>
+    <string name="add_favorite">Marcar como favorita</string>
+    <string name="remove_favorite">Quitar de favoritas</string>
 </resources>

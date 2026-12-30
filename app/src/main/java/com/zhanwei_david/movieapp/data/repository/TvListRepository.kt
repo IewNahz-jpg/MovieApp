@@ -6,7 +6,7 @@ import com.zhanwei_david.movieapp.data.remote.RetrofitClient
 import com.zhanwei_david.movieapp.data.remote.TmdbApi
 
 internal class TvListRepository(
-    private val api: TmdbApi = RetrofitClient.create(),
+    private val api: TmdbApi = RetrofitClient.service,
     private val apiKey: String = BuildConfig.TMBD_API_KEY
 ) {
 
